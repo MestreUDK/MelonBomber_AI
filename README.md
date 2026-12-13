@@ -1,84 +1,48 @@
-# Melonbomber AI Bots — Beta 0.1
+# Melonbomber AI Bots — v1.0.2 (by UDK)
 
-Addon complementar criado para a versão do Melonbomber enviada pelo usuário. Ele não modifica o `packed.gma` original.
+Versão estável e modular do addon complementar para o gamemode **Melonbomber**.
 
 ## Instalação
 
-1. Feche o Garry's Mod.
-2. Extraia a pasta `melonbomber_ai_beta` em:
+1. Remova versões antigas da pasta `garrysmod/addons`.
+2. Extraia a pasta `melonbomber_ai_v1_0_2` em `garrysmod/addons`.
+3. Inicie uma partida multijogador local do Melonbomber.
+
+## Estrutura modular
+
+- `core.lua`: configurações, ConVars e utilidades gerais.
+- `state.lua`: estado, reset e memória individual dos bots.
+- `navigation.lua`: grade, perigo, busca de caminhos e leitura do mapa.
+- `strategy.lua`: caixotes, poderes, pontuação e escolha de objetivos.
+- `powers.lua`: Remote Control, Line Bomb e análise de poderes especiais.
+- `movement.lua`: movimentação, fuga rígida e execução das decisões.
+- `rounds.lua`: início/fim de rodada, mensagens de vitória e instalação da IA.
+- `bots.lua`: criação, remoção e nomes aleatórios dos bots.
+- `voting.lua`: votação automática de mapas.
+- `settings.lua`: confirmações de ConVars e comandos administrativos.
+
+## Comandos principais
 
 ```text
-C:\Program Files (x86)\Steam\steamapps\common\GarrysMod\garrysmod\addons\
-```
-
-O arquivo principal deverá ficar em:
-
-```text
-garrysmod\addons\melonbomber_ai_beta\lua\autorun\server\melonbomber_ai.lua
-```
-
-3. Abra o Garry's Mod.
-4. Inicie uma partida local no gamemode Melonbomber.
-5. Abra o console e use:
-
-```text
-mb_bot_add 3
-```
-
-## Comandos
-
-```text
-mb_bot_add 3       adiciona 3 bots
-mb_bot_fill 8      completa a partida até haver 8 jogadores
-mb_bot_remove 2    remove 2 bots
-mb_bot_removeall   remove todos os bots
-mb_ai_status       mostra o estado da extensão
-```
-
-## Configurações
-
-```text
-mb_ai_enabled 1       ativa a IA
-mb_ai_difficulty 1    fácil
-mb_ai_difficulty 2    normal
-mb_ai_difficulty 3    difícil
-mb_ai_debug 1         mostra mensagens no console
-```
-
-Os valores são salvos pelo Garry's Mod por usarem `FCVAR_ARCHIVE`.
-
-## O que esta beta faz
-
-- movimentação pela grade do Melonbomber;
-- procura de melhorias;
-- procura de caixas destrutíveis;
-- colocação de bombas somente quando encontra rota de fuga;
-- cálculo aproximado das áreas e do tempo das explosões;
-- fuga de bombas próprias e inimigas;
-- aproximação de outros jogadores;
-- três velocidades de reação.
-
-## Limitações conhecidas
-
-- É uma primeira beta e ainda precisa ser testada dentro do jogo real.
-- Explosões em cadeia são estimadas, não simuladas perfeitamente.
-- Poderes especiais, bombas remotas, chutes e mapas alternativos ainda não possuem estratégia dedicada.
-- Em corredores muito fechados, um bot pode recalcular o caminho repetidamente.
-- O addon foi adaptado especificamente à estrutura dos arquivos enviados.
-
-## Diagnóstico
-
-Caso os bots fiquem parados, execute:
-
-```text
-mb_ai_debug 1
+mb_bot_add [quantidade]
+mb_bot_fill [total]
+mb_bot_remove [quantidade]
+mb_bot_removeall
+mb_ai_enabled 0|1
+mb_ai_difficulty 1|2|3
+mb_ai_debug 0|1
+mb_ai_reset
 mb_ai_status
+mb_ai_names "Nome1,Nome2,Nome3"
+mb_ai_win_chat 0|1
+mb_ai_vote_mode 0|1|2
+mb_ai_vote_delay segundos
 ```
 
-Confira também se o console mostrou:
+## Observações
 
-```text
-[Melonbomber AI] IA beta instalada no Melonbomber.
-```
-
-Para desinstalar, apague apenas a pasta `melonbomber_ai_beta`. O Melonbomber original permanecerá intacto.
+- A dificuldade 2 preserva o comportamento equilibrado aprovado nos testes.
+- A dificuldade 3 prioriza ataques contra jogadores próximos.
+- Mensagens de vitória possuem proteção contra envio duplicado.
+- O addon não modifica o `packed.gma` original.
+- Alguns casos raros de oscilação em cantos ainda podem ocorrer e ficam registrados como limitação conhecida para manutenção futura.

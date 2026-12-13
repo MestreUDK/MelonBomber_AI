@@ -1,6 +1,13 @@
 {
-  "title": "Melonbomber AI Bots",
+  "title": "Melonbomber AI Bots v1.0.2",
   "type": "servercontent",
-  "tags": ["fun", "roleplay"],
-  "ignore": []
+  "tags": [
+    "fun",
+    "roleplay"
+  ],
+  "ignore": [
+    "*.psd",
+    "*.vcproj",
+    "*.svn*"
+  ]
 }
